@@ -359,6 +359,15 @@ static void boot_jump_linux(struct bootm_headers *images, int flag)
 	else
 		r2 = gd->bd->bi_boot_params;
 
+	printf("X8DBG jump ep=%lx machid=%lx r2=%lx ft_addr=%lx ft_len=%lx bootparams=%lx\n",
+	       (ulong)kernel_entry, machid, r2,
+	       (ulong)images->ft_addr, (ulong)images->ft_len,
+	       (ulong)gd->bd->bi_boot_params);
+	if (images->ft_addr)
+		printf("X8DBG fdt magic=%08x totalsize=%u\n",
+		       *(u32 *)images->ft_addr,
+		       *(u32 *)((u8 *)images->ft_addr + 4));
+
 	if (!fake) {
 #ifdef CONFIG_ARMV7_NONSEC
 		if (armv7_boot_nonsec()) {

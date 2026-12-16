@@ -128,6 +128,8 @@
 			resets = <&ccu RST_BUS_MMC1>;
 			reset-names = "ahb";
 			interrupts = <24>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&mmc1_pc_pins>;
 			status = "disabled";
 			#address-cells = <1>;
 			#size-cells = <0>;
@@ -166,6 +168,11 @@
 				drive-strength = <30>;
 			};
 
+			mmc1_pc_pins: mmc1-pc-pins {
+				pins = "PC0", "PC1", "PC2";
+				function = "mmc1";
+			};
+
 			spi0_pc_pins: spi0-pc-pins {
 				pins = "PC0", "PC1", "PC2", "PC3";
 				function = "spi0";
@@ -174,6 +181,12 @@
 			uart0_pe_pins: uart0-pe-pins {
 				pins = "PE0", "PE1";
 				function = "uart0";
+			};
+
+			uart2_pe_pins: uart2-pe-pins {
+				/* X8: TX only, PE8 is LCD SPI SDO */
+				pins = "PE7";
+				function = "uart2";
 			};
 		};
 

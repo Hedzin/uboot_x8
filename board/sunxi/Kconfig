@@ -22,3 +22,11 @@ config SPL_IMAGE_TYPE
 	string
 	default "sunxi_egon" if SPL_IMAGE_TYPE_SUNXI_EGON
 	default "sunxi_toc0" if SPL_IMAGE_TYPE_SUNXI_TOC0
+
+config X8_LCD
+	bool "X8 handheld LCD bring-up (480x800 RGB + SPI init)"
+	depends on MACH_SUNIV
+	help
+	  Enable LCD bring-up for the X8 handheld console: ILI9806E-like RGB
+	  panel init via 9-bit SPI commands (PE8/PE9/PE10), DE-BE/TCON setup
+	  and a framebuffer splash (RGBW quadrants).

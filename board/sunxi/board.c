@@ -407,6 +407,13 @@ static void mmc_pinmux_setup(int sdc)
 			sunxi_gpio_set_pull(pin, SUNXI_GPIO_PULL_UP);
 			sunxi_gpio_set_drv(pin, 2);
 		}
+#elif defined(CONFIG_MACH_SUNIV)
+		/* SDC1: PC0-PC2 (X8 boot card, 1-bit) */
+		for (pin = SUNXI_GPC(0); pin <= SUNXI_GPC(2); pin++) {
+			sunxi_gpio_set_cfgpin(pin, SUNIV_GPC_SDC1);
+			sunxi_gpio_set_pull(pin, SUNXI_GPIO_PULL_UP);
+			sunxi_gpio_set_drv(pin, 2);
+		}
 #endif
 		break;
 

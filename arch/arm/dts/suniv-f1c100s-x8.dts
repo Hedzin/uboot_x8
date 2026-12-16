@@ -1,0 +1,55 @@
+// SPDX-License-Identifier: (GPL-2.0+ OR X11)
+/*
+ * X8 handheld console (Allwinner F1C100s)
+ */
+
+/dts-v1/;
+#include "suniv-f1c100s.dtsi"
+
+/ {
+	model = "X8 handheld console";
+	compatible = "allwinner,suniv-f1c100s";
+
+	aliases {
+		serial2 = &uart2;
+	};
+
+	chosen {
+		stdout-path = "serial2:115200n8";
+	};
+
+	video0: video {
+		compatible = "x8,lcd";
+		status = "okay";
+	};
+};
+
+&uart2 {
+	pinctrl-names = "default";
+	pinctrl-0 = <&uart2_pe_pins>;
+	status = "okay";
+};
+
+/*
+ * Main/boot SD slot: SDC1 (mmc1) on PC0-PC2, 1-bit — this is what the stock
+ * boot1 uses (sdcard1_para / card_boot1_para).
+ */
+&mmc1 {
+	broken-cd;
+	bus-width = <1>;
+	disable-wp;
+	status = "okay";
+};
+
+/*
+ * Second (user) SD slot: SDC0 (mmc0) on PF0-PF5. The stock firmware leaves
+ * sdcard0_para unused, but the board has this slot.
+ * NOTE: PF0/PF4/PF5 are also the button-matrix pins, so enabling both this
+ * slot and the keypad driver later will need care.
+ */
+&mmc0 {
+	broken-cd;
+	bus-width = <1>;
+	disable-wp;
+	status = "okay";
+};
